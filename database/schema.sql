@@ -77,3 +77,9 @@ CREATE TABLE IF NOT EXISTS text_tags (
     tag_id BIGINT NOT NULL REFERENCES tags(id) ON DELETE CASCADE,
     PRIMARY KEY (text_id, tag_id)
 );
+CREATE TABLE IF NOT EXISTS sessions (
+    id VARCHAR(128) PRIMARY KEY,
+    data TEXT NOT NULL DEFAULT '',
+    last_activity INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_last_activity ON sessions (last_activity);

@@ -167,6 +167,9 @@ self.addEventListener("fetch", (event) => {
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
+  // Never cache API responses (auth, notes, favorites, texts).
+  if (url.pathname.startsWith("/api/")) return;
+
   if (url.origin !== self.location.origin) {
     event.respondWith(staleWhileRevalidate(request));
     return;
